@@ -52,8 +52,23 @@ npm install
 
 ### 3. Start the Development Server
 
+**For Unix/Linux/Mac:**
 ```bash
 npm run dev
+```
+
+**For Windows (if npm run dev doesn't work):**
+```bash
+# Option 1: Build first, then run
+npx vite build
+npx tsx server/index.ts
+
+# Option 2: Run frontend and backend separately (recommended for development)
+# Terminal 1 - Frontend:
+npx vite --host 0.0.0.0
+
+# Terminal 2 - Backend:
+npx tsx server/index.ts
 ```
 
 This will start both the Express backend server and the Vite frontend development server. The application will be available at:
