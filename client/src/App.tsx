@@ -28,12 +28,13 @@ function Header() {
             variant="outline"
             size="icon"
             onClick={toggleTheme}
-            className="p-2"
+            className="p-2 focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-800"
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
           >
             {theme === "light" ? (
-              <Moon className="w-4 h-4" />
+              <Moon className="w-4 h-4" aria-hidden="true" />
             ) : (
-              <Sun className="w-4 h-4" />
+              <Sun className="w-4 h-4" aria-hidden="true" />
             )}
           </Button>
         </div>

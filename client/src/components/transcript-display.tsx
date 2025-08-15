@@ -50,8 +50,8 @@ export function TranscriptDisplay({ segments, searchTerm }: TranscriptDisplayPro
           Click on timestamps to navigate
         </p>
         {searchTerm && (
-          <p className="text-sm text-youtube-blue mt-1">
-            Found {filteredSegments.length} result(s) for "{searchTerm}"
+          <p className="text-sm text-blue-600 dark:text-blue-400 mt-1" role="status" aria-live="polite">
+            Found {filteredSegments.length} result{filteredSegments.length !== 1 ? 's' : ''} for "{searchTerm}"
           </p>
         )}
       </div>
@@ -72,7 +72,10 @@ export function TranscriptDisplay({ segments, searchTerm }: TranscriptDisplayPro
               }`}
               onClick={() => handleSegmentClick(segment.timestamp)}
             >
-              <button className="text-youtube-blue hover:text-blue-600 font-mono text-sm font-medium flex-shrink-0 min-w-16">
+              <button 
+                className="text-blue-600 hover:text-blue-700 focus:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 dark:focus:text-blue-300 font-mono text-sm font-semibold flex-shrink-0 min-w-16 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 rounded px-1"
+                aria-label={`Jump to ${segment.timestamp}`}
+              >
                 {segment.timestamp}
               </button>
               <p className="text-gray-700 dark:text-gray-300 transcript-text">

@@ -79,13 +79,14 @@ export function TranscriptControls({ videoId, transcriptText, onSearch }: Transc
         
         <div className="flex-1 max-w-md">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" aria-hidden="true" />
             <Input
               type="text"
               placeholder="Search in transcript..."
               value={searchTerm}
               onChange={(e) => handleSearch(e.target.value)}
               className="pl-10"
+              aria-label="Search transcript content"
             />
           </div>
         </div>
@@ -118,9 +119,10 @@ export function TranscriptControls({ videoId, transcriptText, onSearch }: Transc
           <Button
             size="sm"
             onClick={copyToClipboard}
-            className="bg-success hover:bg-green-600 text-white"
+            className="bg-green-600 hover:bg-green-700 focus:bg-green-700 active:bg-green-800 text-white font-medium border-2 border-green-600 hover:border-green-700 focus:border-green-700 focus:ring-4 focus:ring-green-200 dark:focus:ring-green-900 transition-all duration-200"
+            aria-label="Copy entire transcript to clipboard"
           >
-            <Copy className="w-4 h-4 mr-2" />
+            <Copy className="w-4 h-4 mr-2" aria-hidden="true" />
             Copy All
           </Button>
         </div>

@@ -54,18 +54,23 @@ export function UrlInput({ onSubmit, isLoading }: UrlInputProps) {
             onChange={(e) => setUrl(e.target.value)}
             onKeyPress={handleKeyPress}
             className="w-full"
+            aria-label="YouTube URL input"
+            aria-describedby={error ? "url-error" : undefined}
           />
           {error && (
-            <p className="mt-2 text-sm text-red-500">{error}</p>
+            <p id="url-error" className="mt-2 text-sm text-red-600 dark:text-red-400 font-medium" role="alert" aria-live="polite">
+              {error}
+            </p>
           )}
         </div>
         
         <Button 
           onClick={handleSubmit}
           disabled={isLoading || !url.trim()}
-          className="px-6 py-3 bg-youtube-red hover:bg-red-600 text-white font-medium"
+          className="px-6 py-3 bg-red-600 hover:bg-red-700 focus:bg-red-700 active:bg-red-800 text-white font-semibold border-2 border-red-600 hover:border-red-700 focus:border-red-700 focus:ring-4 focus:ring-red-200 dark:focus:ring-red-900 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+          aria-label="Get YouTube transcript"
         >
-          <Download className="w-4 h-4 mr-2" />
+          <Download className="w-4 h-4 mr-2" aria-hidden="true" />
           Get Transcript
         </Button>
       </div>
