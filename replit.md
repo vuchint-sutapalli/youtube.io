@@ -4,9 +4,17 @@
 
 This is a full-stack web application that allows users to download transcripts from YouTube videos. Users can input a YouTube URL, view the video metadata and transcript segments with timestamps, search through the transcript content, and download transcripts in different formats. The application features a modern UI with dark/light theme support and is built with React frontend and Express backend.
 
+## Recent Updates (January 2025)
+- Enhanced accessibility and WCAG AA compliance with improved contrast ratios
+- Added comprehensive keyboard navigation and screen reader support
+- Created detailed README.md with local setup instructions
+- Improved button focus states and interactive elements
+- Added proper ARIA labels and semantic HTML structure
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Project requirements: Accessible design following best practices.
 
 ## System Architecture
 
